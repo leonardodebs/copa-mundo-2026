@@ -1,37 +1,41 @@
 # ⚽ Copa do Mundo 2026
 
-Tabela interativa da Copa do Mundo FIFA 2026 com resultados automáticos em tempo real.
+Tabela interativa da Copa do Mundo FIFA 2026 com os resultados finais dos 104 jogos.
 
-**[→ Ver online](https://copa-mundo-2026.vercel.app)**
+**[→ Ver online](https://copa-mundo-2026.amplify.app)**
 
 ## Funcionalidades
 
 - 🏳️ Todos os 12 grupos com as 48 seleções e bandeiras SVG
-- 📊 Classificação ao vivo calculada automaticamente
-- 🔴 Indicador de jogo ao vivo
+- 📊 Classificação calculada automaticamente a partir dos placares
 - 🏆 Chave do mata-mata completa (32-avos → Final)
-- 🔄 Atualização automática via API (60s em jogos ao vivo, 5min fora)
-- ✏️ Edição manual de placares como fallback
+- 🎯 Simulador do mata-mata
 
 ## Stack
 
-- **React 18 + Vite** — frontend
-- **[flag-icons](https://github.com/lipis/flag-icons)** — bandeiras SVG
-- **[football-data.org](https://www.football-data.org)** — API gratuita de resultados
-- **Vercel** — deploy automático via GitHub
+- **React 18 + Vite**: frontend
+- **[flag-icons](https://github.com/lipis/flag-icons)**: bandeiras SVG
+- **[football-data.org](https://www.football-data.org)**: origem dos resultados, gravados em `public/api/matches.json`
+- **AWS Amplify**: hospedagem do site estático
 
 ## Configuração
 
 ```bash
-cp .env.example .env
-# Preencha VITE_FOOTBALL_API_KEY com sua chave gratuita de football-data.org
 npm install
-npm run dev
+npm run build
+npm run preview
 ```
+
+O site não precisa de chave de API. A página lê `/api/matches`, que o Amplify entrega a partir de `public/api/matches.json` (rota definida em `amplify.jsonc`). O servidor local não aplica essa rota, então os placares só aparecem no site publicado.
 
 ## Deploy
 
-Todo push no branch `main` gera um deploy automático no Vercel.
+A publicação é manual, pela AWS CLI:
+
+```bash
+aws amplifygen3 deploy                    # ambiente de teste
+aws amplifygen3 deploy --env production   # site definitivo
+```
 
 ---
-*Atualizado em: 2026-05-21 23:27 UTC*
+*Atualizado em: 2026-12-29*
