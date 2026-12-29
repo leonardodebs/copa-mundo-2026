@@ -1,0 +1,16 @@
+{
+  "name": "copa-mundo-2026",
+  "deploy": {
+    "install": "npm install",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  "routes": {
+    "/api/matches": { "to": "/api/matches.json" }
+  },
+  "spa_fallback": "/index.html",
+  "env": {
+    "production": {},
+    "preview": {}
+  }
+}
